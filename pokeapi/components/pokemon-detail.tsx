@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { buttonVariants } from "@/components/ui/button"
 import { usePokemon } from "@/hooks/use-pokemon"
+import { AddToTeamForm } from "./add-to-team-form"
 
 export function PokemonDetail() {
   const { name } = useParams<{ name: string }>();
@@ -44,6 +45,16 @@ export function PokemonDetail() {
           <p>Weight: {data.weight / 10} kg</p>
         </CardContent>
       </Card>
+
+      <Card className="mt-4">
+        <CardHeader>
+          <CardTitle className="capitalize">Add {data.name} to your team</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <AddToTeamForm pokemonName={data.name} />
+        </CardContent>
+      </Card>
+
     </div>
   );
 }

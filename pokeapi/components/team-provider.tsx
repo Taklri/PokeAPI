@@ -36,7 +36,11 @@ export function TeamProvider({ children }: { children: ReactNode }){
         <TeamContext value={{ team, addMember, updateMember, removeMember }}>
             {children}
         </TeamContext>
-    )
+    );
+}
 
-
+export function useTeam() {
+  const context = useContext(TeamContext);
+  if (!context) throw new Error("useTeam must be used inside <TeamProvider>");
+  return context;
 }

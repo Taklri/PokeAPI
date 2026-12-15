@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Lilita_One, Press_Start_2P } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Lilita_One,
+  Press_Start_2P,
+} from "next/font/google";
 import "./globals.css";
-import Image from 'next/image'
+import Image from "next/image";
 import PokeAPILogo from "../public/PokeApiLogo.png";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ModeToogle } from "@/components/mode-toogle";
 import { QueryProvider } from "@/components/query-provider";
+import { TeamProvider } from "@/components/team-provider";
+import { TeamLink } from "@/components/team-link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,14 +32,14 @@ export const metadata: Metadata = {
 const lilita = Lilita_One({
   variable: "--font-lilita",
   weight: "400",
-  subsets: ["latin"]
-})
+  subsets: ["latin"],
+});
 
 const arcade = Press_Start_2P({
   variable: "--font-press-start",
   weight: "400",
-  subsets: ["latin"]
-})
+  subsets: ["latin"],
+});
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -43,20 +50,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <QueryProvider>
-        <ThemeProvider 
-        attribute="class"
-        defaultTheme="system"
-        enableSystem
-        >
-          <header className="flex items-center justify-between flex-row px-5 py-4 border-b">
-            <Image src={PokeAPILogo} alt="POKEAPI" width={95} loading="eager"/>
-            <ModeToogle/>
-          </header>        
-        
-        <main className="flex-1 flex flex-col">
-          {children}
-        </main>
-        </ThemeProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <TeamProvider>
+              <header className="flex items-center justify-between flex-row px-5 py-4 border-b">
+                <Image
+                  src={PokeAPILogo}
+                  alt="POKEAPI"
+                  width={95}
+                  loading="eager"
+                />
+                <div className="flex items-center gap-2">
+                  <TeamLink />
+                  <ModeToogle />
+                </div>
+              </header>
+              <main className="flex-1 flex flex-col">{children}</main>
+            </TeamProvider>
+          </ThemeProvider>
         </QueryProvider>
       </body>
     </html>
