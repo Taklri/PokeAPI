@@ -1,6 +1,6 @@
 import { BookOpenCheck } from "lucide-react"
 import { Suspense } from "react";
-import { PokemonGrid } from "@/components/pokemon-grid";
+import { PokemonGrid } from "@/features/pokemon/components/pokemon-grid";
 
 export default function Home() {
   return (
@@ -11,7 +11,7 @@ export default function Home() {
           <h1 className="text-[25px] font-arcade">Welcome to <span className="text-yellow-400">PokéAPI</span> App</h1>
           <p className="pb-5">This Web Application serves as my study about nextjs</p>
             <a
-            href="https://pokeapi.co/docs/v2"
+            href="https://pokeapi.co/v2"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-lg p-2 bg-yellow-600 hover:bg-yellow-500 hover:-translate-y-1 transition-transform text-white font-medium"

@@ -1,5 +1,5 @@
-import { pokeApi } from "./api";
-import type { Pokemon, PokemonListResponse } from "./types";
+import { pokeApi } from "@/lib/api";
+import type { Pokemon, PokemonListResponse } from "@/features/pokemon/types";
 
 export async function getPokemonList(limit = 100, offset = 0) {
   const { data } = await pokeApi.get<PokemonListResponse>("/pokemon", {

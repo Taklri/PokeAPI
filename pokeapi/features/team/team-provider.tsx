@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useContext, useState, type ReactNode } from "react"
-import type { TeamMember, TeamMemberForm } from "@/lib/team"
+import type { TeamMember, TeamMemberForm } from "@/features/team/schema"
 
 export const MAX_TEAM_SIZE = 6;
 

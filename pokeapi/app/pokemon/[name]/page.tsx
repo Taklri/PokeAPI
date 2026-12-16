@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { PokemonDetail } from "@/components/pokemon-detail";
+import { PokemonDetail } from "@/features/pokemon/components/pokemon-detail";
 
 export default function PokemonDetailPage(){
   return(

@@ -3,11 +3,11 @@
 import Image from "next/image"
 import { useSearchParams } from "next/navigation"
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card'
-import { PokemonTypes } from '@/components/pokemon-types'
-import { usePokemonList } from "@/hooks/use-pokemon"
-import { getPokemonImage } from "@/lib/pokemon"
+import { PokemonTypes } from '@/features/pokemon/components/pokemon-types'
+import { usePokemonList } from "@/features/pokemon/hooks/use-pokemon"
+import { getPokemonImage } from "@/features/pokemon/api"
 import Link from "next/link"
-import { buttonVariants } from "./ui/button"
+import { buttonVariants } from "@/components/ui/button"
 
 
 const PAGE_SIZE = 40;
@@ -29,7 +29,7 @@ export function PokemonGrid(){
         <div className="mx-auto max-w-6xl grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 py-5 px-4">
           {data?.results.map((pokemon) => (
             <Link key={pokemon.name} href={`/pokemon/${pokemon.name}`}>
-              <Card className="hover:-translate-y-1 transition-transform hover:bg-slate-800 duration-300">
+              <Card className="hover:-translate-y-1 transition-transform hover:bg-slate-800 hover:text-white duration-300">
               <CardContent className="flex flex-col items-center">
                 <Image
                   src={getPokemonImage(pokemon.url)}

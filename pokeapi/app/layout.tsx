@@ -8,11 +8,11 @@ import {
 import "./globals.css";
 import Image from "next/image";
 import PokeAPILogo from "../public/PokeApiLogo.png";
-import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 import { ModeToogle } from "@/components/mode-toogle";
-import { QueryProvider } from "@/components/query-provider";
-import { TeamProvider } from "@/components/team-provider";
-import { TeamLink } from "@/components/team-link";
+import { QueryProvider } from "@/components/providers/query-provider";
+import { TeamProvider } from "@/features/team/team-provider";
+import { TeamLink } from "@/features/team/components/team-link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

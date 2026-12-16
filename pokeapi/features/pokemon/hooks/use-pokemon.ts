@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getPokemonList, getPokemon } from "@/lib/pokemon";
+import { getPokemonList, getPokemon } from "@/features/pokemon/api";
 
 export function usePokemonList(limit : number, offset : number){
     return useQuery({

@@ -6,8 +6,8 @@ import { useParams } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { buttonVariants } from "@/components/ui/button"
-import { usePokemon } from "@/hooks/use-pokemon"
-import { AddToTeamForm } from "./add-to-team-form"
+import { usePokemon } from "@/features/pokemon/hooks/use-pokemon"
+import { AddToTeamForm } from "@/features/team/components/add-to-team-form"
 
 export function PokemonDetail() {
   const { name } = useParams<{ name: string }>();

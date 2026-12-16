@@ -2,8 +2,8 @@
 
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { teamMemberSchema, type TeamMemberForm } from "@/lib/team"
-import { useTeam, MAX_TEAM_SIZE } from "@/components/team-provider"
+import { teamMemberSchema, type TeamMemberForm } from "@/features/team/schema"
+import { useTeam, MAX_TEAM_SIZE } from "@/features/team/team-provider"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"

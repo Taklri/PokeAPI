@@ -2,11 +2,11 @@
 
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { teamMemberSchema, type TeamMember, type TeamMemberForm } from "@/lib/team"
-import { useTeam } from "./team-provider"
-import { Button } from "./ui/button"
-import { Label } from "./ui/label"
-import { Input } from "./ui/input"
+import { teamMemberSchema, type TeamMember, type TeamMemberForm } from "@/features/team/schema"
+import { useTeam } from "@/features/team/team-provider"
+import { Button } from "@/components/ui/button"
+import { Label } from "@/components/ui/label"
+import { Input } from "@/components/ui/input"
 
 type Props = {
     member: TeamMember;

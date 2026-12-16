@@ -2,11 +2,11 @@
 
 import Link from "next/link"
 import { Pencil, Trash2 } from "lucide-react"
-import { useTeam, MAX_TEAM_SIZE } from "@/components/team-provider"
+import { useTeam, MAX_TEAM_SIZE } from "@/features/team/team-provider"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useState } from "react"
-import { EditTeamMemberForm } from "./edit-team-member-form"
+import { EditTeamMemberForm } from "@/features/team/components/edit-team-member-form"
 
 export function TeamList() {
   const { team, removeMember } = useTeam();
